@@ -1,0 +1,980 @@
+
+/* =================================
+   GLOBAL RESET
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #130e1b;
+  font-family: "Space Grotesk", Arial, sans-serif;
+}
+
+/* =================================
+   MAIN PAGE
+================================= */
+
+.archive-page {
+background:
+  radial-gradient(
+    ellipse at 50% 35%,
+    rgba(116, 65, 155, 0.25) 0%,
+    transparent 48%
+  ),
+  radial-gradient(
+    ellipse at 8% 65%,
+    rgba(76, 35, 119, 0.22) 0%,
+    transparent 42%
+  ),
+  radial-gradient(
+    ellipse at 92% 25%,
+    rgba(119, 48, 112, 0.16) 0%,
+    transparent 40%
+  ),
+  radial-gradient(
+    ellipse at 50% 100%,
+    rgba(58, 25, 87, 0.25) 0%,
+    transparent 55%
+  ),
+  #12091b;
+}
+
+
+/* =====================================
+   SHAIDS — GLASSY COSMIC HEADER
+===================================== */
+
+.site-header {
+  position: relative;
+  isolation: isolate;
+  z-index: 10;
+
+  width: 92%;
+  min-height: 72px;
+  margin: 16px auto 30px;
+  padding: 9px 3.5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  background:
+    linear-gradient(
+      115deg,
+      rgba(205, 180, 255, 0.075),
+      rgba(255, 255, 255, 0.025) 45%,
+      rgba(169, 138, 244, 0.07)
+    );
+
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+
+  border: 1px solid rgba(205, 180, 255, 0.17);
+  border-radius: 16px;
+
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 0 25px rgba(169, 138, 244, 0.055);
+}
+
+/* GLASS REFLECTION */
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.09),
+    transparent 28%,
+    transparent 72%,
+    rgba(169, 138, 244, 0.07)
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* TOP GLASS HIGHLIGHT */
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    rgba(205, 180, 255, 0.4),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* BRAND */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 46px;
+  height: 46px;
+
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+
+  filter: drop-shadow(
+    0 0 8px rgba(169, 138, 244, 0.25)
+  );
+
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
+}
+
+.brand:hover img {
+  transform: scale(1.06);
+
+  filter: drop-shadow(
+    0 0 12px rgba(205, 180, 255, 0.45)
+  );
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 3px;
+
+  color: #f5efff;
+  white-space: nowrap;
+}
+
+.brand-subtitle {
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 2px;
+
+  color: #bda7d8;
+  white-space: nowrap;
+}
+
+/* NAVIGATION */
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+
+  position: relative;
+  z-index: 1;
+}
+
+.site-nav a {
+  position: relative;
+  padding: 9px 0;
+
+  color: rgba(230, 220, 242, 0.72);
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+.site-nav a:hover {
+  color: #ffffff;
+
+  text-shadow:
+    0 0 12px rgba(205, 180, 255, 0.4);
+}
+
+.site-nav a::after {
+  content: "";
+
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+
+  width: 0;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    #a98af4,
+    #d4a72c
+  );
+
+  box-shadow:
+    0 0 8px rgba(169, 138, 244, 0.4);
+
+  transform: translateX(-50%);
+
+  transition: width 0.3s ease;
+}
+
+.site-nav a:hover::after {
+  width: 100%;
+}
+
+/* LOCATION */
+
+.header-location {
+  position: relative;
+  z-index: 1;
+
+  color: rgba(205, 180, 255, 0.7);
+
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 1.3px;
+
+  white-space: nowrap;
+}
+
+/* ACCESSIBILITY */
+
+.brand:focus-visible,
+.site-nav a:focus-visible {
+  outline: 1px solid #cdb4ff;
+  outline-offset: 5px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .site-header {
+    width: 95%;
+    padding: 10px 3%;
+    gap: 16px;
+  }
+
+  .brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .brand-subtitle {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  .site-nav {
+    gap: 18px;
+  }
+
+  .site-nav a {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .header-location {
+    font-size: 7px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .site-header {
+    width: 94%;
+    min-height: auto;
+
+    margin: 12px auto 25px;
+    padding: 12px 15px;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    border-radius: 14px;
+  }
+
+  .brand img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    letter-spacing: 2.5px;
+  }
+
+  .brand-subtitle {
+    font-size: 6px;
+    letter-spacing: 1.5px;
+  }
+
+  .header-location {
+    margin-left: auto;
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+
+  .site-nav {
+    order: 3;
+
+    width: 100%;
+    justify-content: space-between;
+
+    gap: 8px;
+    padding: 9px 0 2px;
+
+    border-top: 1px solid rgba(205, 180, 255, 0.12);
+  }
+
+  .site-nav a {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+}
+
+/* =================================
+   ACHIEVEMENTS SECTION
+================================= */
+
+.achievements-section {
+  width: 100%;
+  min-height: calc(100vh - 160px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+}
+
+/* =====================================
+   SHAIDS — DYNAMIC COSMIC FOOTER
+===================================== */
+
+.site-footer {
+  position: relative;
+  width: 100%;
+  margin-top: 55px;
+  padding: 65px 8% 25px;
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 2;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 15%,
+      rgba(64, 6, 145, 0.19),
+      transparent 45%
+    ),
+    linear-gradient(
+      120deg,
+      #110023,
+      #17052a 55%,
+      #0e0237
+    );
+
+  border-top: 1px solid rgba(169, 138, 244, 0.25);
+}
+
+/* AMBIENT GRADIENT */
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+
+  background:
+    radial-gradient(
+      ellipse at 25% 45%,
+      rgba(120, 0, 185, 0.15),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 80% 70%,
+      rgba(169, 138, 244, 0.11),
+      transparent 35%
+    );
+
+  animation: footerAmbient 14s ease-in-out infinite alternate;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes footerAmbient {
+  0% {
+    transform: translate(-3%, -2%) scale(1);
+  }
+
+  100% {
+    transform: translate(3%, 2%) scale(1.12);
+  }
+}
+
+/* BACKGROUND WORDMARK */
+
+.site-footer::after {
+  content: "SHAIDS";
+
+  position: absolute;
+  right: 5%;
+  bottom: 25px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(90px, 17vw, 220px);
+  font-weight: 600;
+  letter-spacing: 12px;
+
+  color: rgba(205, 180, 255, 0.025);
+
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: -1;
+}
+
+/* =====================================
+   FLOATING PARTICLES
+===================================== */
+
+.footer-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.footer-particle {
+  position: absolute;
+  display: block;
+
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+  background: #cdb4ff;
+
+  box-shadow:
+    0 0 7px rgba(205, 180, 255, 0.8),
+    0 0 15px rgba(169, 138, 244, 0.35);
+
+  opacity: 0.55;
+
+  animation: footerParticleFloat 7s ease-in-out infinite alternate;
+}
+
+.particle-one {
+  left: 12%;
+  top: 25%;
+  animation-delay: 0s;
+}
+
+.particle-two {
+  left: 38%;
+  top: 65%;
+  animation-delay: -2s;
+}
+
+.particle-three {
+  left: 58%;
+  top: 20%;
+  animation-delay: -4s;
+}
+
+.particle-four {
+  left: 75%;
+  top: 55%;
+  animation-delay: -1s;
+}
+
+.particle-five {
+  left: 90%;
+  top: 28%;
+  animation-delay: -3s;
+}
+
+.particle-six {
+  left: 25%;
+  top: 80%;
+  animation-delay: -5s;
+}
+
+@keyframes footerParticleFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate3d(12px, -24px, 0);
+    opacity: 0.35;
+  }
+}
+
+/* =====================================
+   FOOTER MAIN LAYOUT
+===================================== */
+
+.footer-main {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: 1.7fr 0.7fr 1fr;
+  gap: 65px;
+
+  padding-bottom: 65px;
+}
+
+/* =====================================
+   BRAND
+===================================== */
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-logo img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 0 10px rgba(169, 138, 244, 0.2)
+  );
+
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.footer-logo:hover img {
+  transform: rotate(-5deg) scale(1.06);
+
+  filter: drop-shadow(
+    0 0 15px rgba(169, 138, 244, 0.5)
+  );
+}
+
+.footer-logo span {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: #f4edff;
+}
+
+.footer-tagline {
+  margin-top: 20px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  font-style: italic;
+
+  color: #cdb4ff;
+}
+
+.footer-description {
+  max-width: 320px;
+  margin-top: 13px;
+
+  font-size: 11px;
+  line-height: 2;
+  letter-spacing: 0.3px;
+
+  color: rgba(220, 207, 235, 0.55);
+}
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+.footer-links h3,
+.footer-contact h3 {
+  margin-bottom: 23px;
+
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+
+  color: #cdb4ff;
+}
+
+/* =====================================
+   NAVIGATION LINKS
+===================================== */
+
+.footer-links,
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-links a {
+  position: relative;
+  margin-bottom: 15px;
+
+  color: rgba(230, 220, 242, 0.62);
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+.footer-links a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+
+  width: 0;
+  height: 1px;
+
+  background: #cdb4ff;
+  box-shadow: 0 0 8px rgba(169, 138, 244, 0.6);
+
+  transition: width 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  transform: translateX(5px);
+
+  text-shadow: 0 0 12px rgba(205, 180, 255, 0.4);
+}
+
+.footer-links a:hover::after {
+  width: 100%;
+}
+
+/* =====================================
+   CONTACT
+===================================== */
+
+.footer-contact p {
+  margin-bottom: 13px;
+
+  color: rgba(230, 220, 242, 0.62);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+
+  transition: color 0.3s ease;
+}
+
+.footer-contact p:hover {
+  color: #cdb4ff;
+}
+
+/* =====================================
+   FOOTER BOTTOM
+===================================== */
+
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(205, 180, 255, 0.13);
+
+  color: rgba(205, 180, 255, 0.48);
+
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+/* =====================================
+   SCROLL REVEAL
+===================================== */
+
+@supports (animation-timeline: view()) {
+
+  .footer-main {
+    animation: footerReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+
+  .footer-bottom {
+    animation: footerReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+
+@keyframes footerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .footer-main {
+    grid-template-columns: 1.3fr 0.8fr;
+    gap: 45px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 650px) {
+  .site-footer {
+    padding: 45px 7% 22px;
+    margin-top: 30px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 38px 20px;
+    padding-bottom: 40px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-logo img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .footer-logo span {
+    font-size: 28px;
+  }
+
+  .footer-tagline {
+    font-size: 22px;
+  }
+
+  .footer-description {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 8px;
+    line-height: 1.7;
+  }
+
+  .site-footer::after {
+    font-size: 85px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer::before,
+  .footer-particle {
+    animation: none !important;
+  }
+
+  .footer-main,
+  .footer-bottom {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+
+  .footer-links a,
+  .footer-logo img,
+  .footer-contact p {
+    transition: none;
+  }
+}
+
+/* =====================================
+   COSMIC CURVE DIVIDER
+===================================== */
+
+.footer-curve {
+  position: relative;
+  width: 100%;
+  height: 85px;
+  margin-bottom: -1px;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.footer-curve svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.curve-line {
+  fill: none;
+  stroke: rgba(205, 180, 255, 0.8);
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 5px rgba(169, 138, 244, 0.65));
+}
+
+/* Subtle second glow */
+.footer-curve::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 8px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(169, 138, 244, 0.25),
+    transparent
+  );
+  filter: blur(4px);
+}
+
+
+/* =====================================
+   FOOTER SOCIAL LINKS
+===================================== */
+
+.footer-socials {
+  margin-top: 25px;
+}
+
+.footer-socials h3 {
+  margin-bottom: 13px;
+  color: #cdb4ff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 10px;
+
+  color: rgba(235, 225, 248, 0.78);
+  font-size: 10px;
+  text-decoration: none;
+
+  background: rgba(205, 180, 255, 0.045);
+  border: 1px solid rgba(205, 180, 255, 0.14);
+  border-radius: 8px;
+
+  transition: all 0.3s ease;
+}
+
+.social-links a span {
+  color: #cdb4ff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.social-links a:hover {
+  color: #fff;
+  background: rgba(169, 138, 244, 0.13);
+  border-color: rgba(205, 180, 255, 0.4);
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 5px 18px rgba(169, 138, 244, 0.12);
+}
+
+@media (max-width: 650px) {
+  .footer-socials {
+    margin-top: 20px;
+  }
+
+  .social-links {
+    gap: 8px;
+  }
+
+  .social-links a {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+}

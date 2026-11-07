@@ -1,0 +1,670 @@
+
+:root {
+  --archive-gold: #c9a45c;
+  --archive-gold-soft: rgba(201, 164, 92, 0.45);
+}
+/* =================================
+   ACHIEVEMENT POSTERS
+================================= */
+
+.achievement-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 280px;
+  height: 380px;
+
+  overflow: hidden;
+  border-radius: 12px;
+
+  background: #17111f;
+  border: 1px solid rgba(220, 205, 255, 0.35);
+
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 0 18px rgba(169, 138, 244, 0.12);
+
+  transition:
+    transform 0.65s ease,
+    opacity 0.65s ease,
+    box-shadow 0.4s ease;
+}
+
+/* =================================
+   IMAGE + INDIVIDUAL COLOR GRADING
+================================= */
+
+.achievement-image {
+  --img-brightness: 0.9;
+  --img-contrast: 1.12;
+  --img-saturation: 0.9;
+  --img-sepia: 0;
+  --img-hue: 0deg;
+
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  display: block;
+  user-select: none;
+  pointer-events: none;
+
+  filter:
+    brightness(var(--img-brightness))
+    contrast(var(--img-contrast))
+    saturate(var(--img-saturation))
+    sepia(var(--img-sepia))
+    hue-rotate(var(--img-hue));
+
+  transition:
+    filter 0.7s ease,
+    transform 0.8s ease;
+}
+
+/* HACKATHON — COOL PURPLE */
+
+.achievement-card:nth-child(1) .achievement-image {
+  --img-brightness: 0.85;
+  --img-contrast: 1.18;
+  --img-saturation: 0.9;
+  --img-hue: 8deg;
+}
+
+/* RESEARCH — COOL AND CLEAN */
+
+.achievement-card:nth-child(2) .achievement-image {
+  --img-brightness: 0.95;
+  --img-contrast: 1.1;
+  --img-saturation: 0.8;
+}
+
+/* SPORTS — RICH AND DRAMATIC */
+
+.achievement-card:nth-child(3) .achievement-image {
+  --img-brightness: 0.88;
+  --img-contrast: 1.2;
+  --img-saturation: 1.05;
+}
+
+/* CULTURAL — WARM GOLDEN */
+
+.achievement-card:nth-child(4) .achievement-image {
+  --img-brightness: 0.92;
+  --img-contrast: 1.12;
+  --img-saturation: 1.05;
+  --img-sepia: 0.18;
+}
+
+/* ACADEMICS — MUTED GOLD */
+
+.achievement-card:nth-child(5) .achievement-image {
+  --img-brightness: 0.9;
+  --img-contrast: 1.12;
+  --img-saturation: 0.85;
+  --img-sepia: 0.15;
+}
+
+/* IMAGE HOVER */
+
+.achievement-card:hover .achievement-image {
+  transform: scale(1.04);
+}
+
+/* =================================
+   GLASS REFLECTION
+================================= */
+
+.achievement-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  z-index: 5;
+  pointer-events: none;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.05) 20%,
+    transparent 45%,
+    rgba(169, 138, 244, 0.10) 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* TOP GLOSSY HIGHLIGHT */
+
+.achievement-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 35%;
+
+  z-index: 5;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+}
+
+/* ACTIVE CARD — PURPLE GLOW + WARM GOLD EDGE */
+
+.active-card {
+  border: 1px solid var(--archive-gold-soft);
+
+  box-shadow:
+    0 0 25px rgba(169, 138, 244, 0.18),
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 20px rgba(255, 255, 255, 0.08),
+    0 0 12px rgba(201, 164, 92, 0.12);
+}
+/* =================================
+   CARD TEXT OVERLAY
+================================= */
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 20px;
+  color: white;
+background: linear-gradient(
+  to top,
+  rgba(18, 8, 30, 0.90) 0%,
+  rgba(18, 8, 30, 0.32) 55%,
+  rgba(18, 8, 30, 0.04) 100%
+);
+
+  backdrop-filter: none;
+}
+
+/* TOP DETAILS */
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+/* TEXT CONTENT */
+
+.card-content {
+  margin-top: auto;
+  transform: translateY(12px);
+}
+
+.card-number {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d4a72c;
+  margin-bottom: 12px;
+}
+
+.card-content h2 {
+  font-size: 23px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.card-description {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #ded9e4;
+}
+
+/* BOTTOM DETAILS */
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 20px;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #d4a72c;
+}
+
+/* =================================
+   3D COVERFLOW STAGE
+================================= */
+
+.coverflow-stage {
+  width: 100%;
+  height: 430px;
+
+  position: relative;
+
+  perspective: 1200px;
+  transform-style: preserve-3d;
+
+  overflow: visible;
+
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.coverflow-stage:active {
+  cursor: grabbing;
+}
+
+/* =================================
+   NAVIGATION CONTROLS
+================================= */
+
+.coverflow-controls {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 35px;
+  margin-top: 25px;
+}
+
+/* EXISTING ARROW BUTTONS */
+
+.coverflow-controls button {
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(198, 178, 255, 0.45);
+  border-radius: 50%;
+
+  background: rgba(20, 16, 30, 0.8);
+  color: #c6b2ff;
+
+  font-size: 22px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.coverflow-controls button:hover {
+  background: #a98af4;
+  color: #100f15;
+
+  box-shadow:
+    0 0 18px rgba(169, 138, 244, 0.35);
+}
+
+/* PROGRESS BAR */
+
+.coverflow-progress {
+  width: 180px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 2px;
+
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.progress-fill {
+  height: 100%;
+  background: #b99aff;
+
+  transition: width 0.5s ease;
+}
+
+/* =================================
+   INTERACTION HINT
+================================= */
+
+.interaction-hint {
+  margin-top: 18px;
+
+  color: #898294;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* SECTION HEADING */
+.section-heading {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 35px;
+  position: relative;
+  z-index: 5;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  padding: 12px 28px;
+  margin: 0 auto 18px;
+
+  font-family: "Courier New", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+
+  color: #e8d9ff;
+
+  background: rgba(190, 160, 240, 0.09);
+  border: 1px solid rgba(210, 185, 255, 0.25);
+  border-radius: 8px;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 18px rgba(169, 138, 244, 0.08);
+}
+
+.section-title {
+  font-family: "Georgia", serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: #f7f2ea;
+  margin: 0;
+  text-shadow: 0 0 25px rgba(169, 138, 244, 0.18);
+}
+
+.section-title span {
+  color: #d4a72c;
+  font-style: italic;
+}
+
+.section-description {
+  max-width: 780px;
+  margin: 22px auto 0;
+  font-family: "Arial", sans-serif;
+  font-size: 18px;
+  line-height: 1.8;
+  letter-spacing: 0.4px;
+  color: rgba(239, 230, 255, 0.78);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .section-heading {
+    margin-bottom: 25px;
+  }
+
+  
+ .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 10px 18px;
+  }
+}
+  
+
+  .section-title {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+ .section-description {
+    max-width: 90%;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .magazine-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: fit-content;
+  margin: 30px auto 0;
+  padding: 15px 30px;
+
+  background: rgba(190, 160, 240, 0.09);
+  border: 1px solid rgba(210, 185, 255, 0.28);
+  border-radius: 10px;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    0 8px 25px rgba(0,0,0,0.2);
+
+  color: #f7f2ea;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.explore-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: rgba(239,230,255,0.65);
+}
+
+.magazine-divider {
+  height: 20px;
+  width: 1px;
+  background: rgba(212,167,44,0.55);
+}
+
+.magazine-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #e8d9ff;
+}
+
+.magazine-arrow {
+  color: #d4a72c;
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.magazine-tab:hover {
+  border-color: rgba(212,167,44,0.7);
+  background: rgba(169,138,244,0.16);
+  transform: translateY(-4px);
+}
+
+.magazine-tab:hover .magazine-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* =================================
+   CRT GLASS SCREEN FRAME
+================================= */
+
+.crt-screen {
+  position: relative;
+  width: calc(100% - 48px);
+  min-height: 760px;
+  margin: 12px auto;
+  padding: 25px 35px 20px;
+
+  border: 1px solid rgba(210, 195, 230, 0.22);
+  border-radius: 35px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.055),
+      transparent 22%,
+      transparent 75%,
+      rgba(255, 255, 255, 0.025)
+    ),
+    rgba(12, 9, 19, 0.35);
+
+  box-shadow:
+    inset 0 0 25px rgba(255, 255, 255, 0.035),
+    inset 0 0 70px rgba(0, 0, 0, 0.45),
+    0 0 25px rgba(255, 255, 255, 0.06),
+    0 15px 60px rgba(0, 0, 0, 0.4);
+
+  overflow: hidden;
+}
+
+/* GLASS REFLECTION */
+.crt-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 20;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.07),
+    transparent 18%,
+    transparent 80%,
+    rgba(255, 255, 255, 0.025)
+  );
+}
+
+/* INNER EDGE */
+.crt-screen::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.045);
+  border-radius: 29px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* CRT SCANLINES */
+.crt-screen {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.018) 0px,
+      rgba(255,255,255,0.018) 1px,
+      transparent 2px,
+      transparent 4px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.035),
+      transparent 35%
+    );
+}
+
+.achievement-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.achievement-content {
+  position: relative;
+  z-index: 2;
+}
+
+
+
+.coverflow-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.floating-elements {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.coverflow-content {
+  position: relative;
+  z-index: 2;
+}
+
+.coverflow-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.floating-elements {
+  z-index: 1;
+}
+
+.section-heading,
+.coverflow-stage,
+.interaction-hint,
+.magazine-tab {
+  position: relative;
+  z-index: 2;
+}
+
+/* Make floating shapes draggable above the coverflow */
+.coverflow-section .floating-elements {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.coverflow-section .floating-elements {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.coverflow-section .float-object {
+  pointer-events: auto;
+}
+
+/* SIDE CARDS — SOFT VISIBILITY BOOST */
+
+.achievement-card:not(.active-card) {
+  filter: brightness(1.10) saturate(0.95);
+}
+
+.achievement-card:not(.active-card) .achievement-image {
+  opacity: 1;
+}
+
+.category-label {
+  background: #F1E8D8;
+  color: #21172B;
+  padding: 5px 10px;
+  border-radius: 2px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
