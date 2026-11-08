@@ -3,7 +3,6 @@ import { useRef, useState, useEffect } from "react";
 import "./Coverflow.css";
 import FloatingElements from "./FloatingElements";
 
-
 const achievements = [
   {
     category: "HACKATHON",
@@ -58,10 +57,13 @@ function getOffset(index, active, total) {
 
 export default function Coverflow() {
   const [active, setActive] = useState(0);
-  const [dragStart, setDragStart] = useState(null);
 
   const wheelLock = useRef(false);
   const stageRef = useRef(null);
+
+  // TOUCH + MOUSE DRAG REFERENCES
+  const dragStart = useRef(null);
+  const suppressClickUntil = useRef(0);
 
   // NEXT ACHIEVEMENT
   const next = () => {
@@ -118,23 +120,45 @@ export default function Coverflow() {
     };
   }, []);
 
-  // DRAG SLIDING
-const handlePointerDown = (event) => {
-  if (event.target.closest(".float-object")) return;
+  // TOUCH + MOUSE SWIPE
+  const handlePointerDown = (event) => {
+    if (event.target.closest("button, .float-object")) return;
 
-  setDragStart(event.clientX);
-  event.currentTarget.setPointerCapture(event.pointerId);
-};
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    dragStart.current = {
+      x: event.clientX,
+      y: event.clientY,
+    };
+
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
 
   const handlePointerUp = (event) => {
-    if (dragStart === null) return;
+    if (!dragStart.current) return;
 
-    const distance = event.clientX - dragStart;
+    const deltaX = event.clientX - dragStart.current.x;
+    const deltaY = event.clientY - dragStart.current.y;
 
-    if (distance < -45) next();
-    if (distance > 45) previous();
+    dragStart.current = null;
 
-    setDragStart(null);
+    // HORIZONTAL SWIPE ONLY
+    if (
+      Math.abs(deltaX) > 45 &&
+      Math.abs(deltaX) > Math.abs(deltaY) * 1.2
+    ) {
+      suppressClickUntil.current = Date.now() + 400;
+
+      if (deltaX < 0) {
+        next();
+      } else {
+        previous();
+      }
+    }
+  };
+
+  const handlePointerCancel = () => {
+    dragStart.current = null;
   };
 
   // KEYBOARD NAVIGATION
@@ -149,20 +173,19 @@ const handlePointerDown = (event) => {
       onKeyDown={handleKeyDown}
       tabIndex={0}
     >
-      
       {/* HEADING */}
-     <div className="section-heading">
-  <p className="section-eyebrow">ACHIEVEMENTS</p>
+      <div className="section-heading">
+        <p className="section-eyebrow">ACHIEVEMENTS</p>
 
-  <h1 className="section-title">
-    Recognition <span>&amp;</span> Awards
-  </h1>
+        <h1 className="section-title">
+          Recognition <span>&amp;</span> Awards
+        </h1>
 
-  <p className="section-description">
-    Celebrating the diverse accomplishments of our students across
-    hackathons, competitions, research, sports, and cultural events.
-  </p>
-</div>
+        <p className="section-description">
+          Celebrating the diverse accomplishments of our students across
+          hackathons, competitions, research, sports, and cultural events.
+        </p>
+      </div>
 
       {/* 3D COVERFLOW SLIDER */}
       <div
@@ -170,7 +193,7 @@ const handlePointerDown = (event) => {
         ref={stageRef}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
-        onPointerCancel={() => setDragStart(null)}
+        onPointerCancel={handlePointerCancel}
       >
         {achievements.map((item, index) => {
           const offset = getOffset(
@@ -189,7 +212,6 @@ const handlePointerDown = (event) => {
             <article
               key={item.category}
               className={`achievement-card ${
-                
                 isActive ? "active-card" : ""
               }`}
               style={{
@@ -203,7 +225,10 @@ const handlePointerDown = (event) => {
                 opacity: 1 - distance * 0.25,
                 zIndex: 10 - distance,
               }}
-              onClick={() => setActive(index)}
+              onClick={() => {
+                if (Date.now() < suppressClickUntil.current) return;
+                setActive(index);
+              }}
             >
               <img
                 src={item.image}
@@ -211,62 +236,65 @@ const handlePointerDown = (event) => {
                 className="achievement-image"
                 draggable="false"
               />
-              
-{/* LEFT ARROW */}
-<button
-  className="slider-arrow prev"
-  onPointerDown={(e) => e.stopPropagation()}
-  onClick={previous}
-  aria-label="Previous achievement"
->
-  ‹
-</button>
 
-{/* RIGHT ARROW */}
-<button
-  className="slider-arrow next"
-  onPointerDown={(e) => e.stopPropagation()}
-  onClick={next}
-  aria-label="Next achievement"
->
-  ›
-  
-</button>
+              {/* LEFT ARROW */}
+              <button
+                className="slider-arrow prev"
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  previous();
+                }}
+                aria-label="Previous achievement"
+              >
+                ‹
+              </button>
+
+              {/* RIGHT ARROW */}
+              <button
+                className="slider-arrow next"
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  next();
+                }}
+                aria-label="Next achievement"
+              >
+                ›
+              </button>
+
               <div className="card-overlay">
-  <div className="card-top">
-    <span className="category-label">{item.category}</span>
-    <span>{item.year}</span>
-  </div>
+                <div className="card-top">
+                  <span className="category-label">{item.category}</span>
+                  <span>{item.year}</span>
+                </div>
 
-  <div className="card-content">
-    <h2>{item.title}</h2>
+                <div className="card-content">
+                  <h2>{item.title}</h2>
 
-    <p className="card-description">
-      {item.description}
-    </p>
-  </div>
-</div>
+                  <p className="card-description">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
             </article>
           );
         })}
       </div>
 
-
       <p className="interaction-hint">
-        SCROLL · DRAG 
+        SCROLL · DRAG
       </p>
-      
-{/* MAGAZINE TAB */}
-<div className="magazine-tab">
-  <span className="explore-label">EXPLORE MORE</span>
-  <span className="magazine-divider"></span>
-  <span className="magazine-label">MAGAZINE</span>
-  <span className="magazine-arrow">↗</span>
-</div>
-<FloatingElements />
+
+      {/* MAGAZINE TAB */}
+      <div className="magazine-tab">
+        <span className="explore-label">EXPLORE MORE</span>
+        <span className="magazine-divider"></span>
+        <span className="magazine-label">MAGAZINE</span>
+        <span className="magazine-arrow">↗</span>
+      </div>
+
+      <FloatingElements />
     </section>
-    
-    
   );
-  
 }

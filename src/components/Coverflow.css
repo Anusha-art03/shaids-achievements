@@ -253,7 +253,6 @@ background: linear-gradient(
   letter-spacing: 1.5px;
   color: #d4a72c;
 }
-
 /* =================================
    3D COVERFLOW STAGE
 ================================= */
@@ -270,8 +269,10 @@ background: linear-gradient(
   overflow: visible;
 
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .coverflow-stage:active {
