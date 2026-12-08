@@ -1193,4 +1193,132 @@ background:
   .site-header nav {
     gap: 36px;
   }
+
+/* =========================================
+   SHAIDS — MOBILE HEADER & FOOTER
+========================================= */
+
+@media (max-width: 650px) {
+
+  /* HEADER */
+  .site-header {
+    width: 94%;
+    padding: 10px 12px;
+    gap: 9px;
+  }
+
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .brand-subtitle {
+    font-size: 5.5px;
+  }
+
+  .header-location {
+    font-size: 6px;
+  }
+
+  .site-nav {
+    gap: 5px;
+  }
+
+  .site-nav a {
+    font-size: 7px;
+    letter-spacing: 0.4px;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    padding: 35px 6% 18px;
+    margin-top: 25px;
+  }
+
+  .footer-main {
+    gap: 28px 15px;
+    padding-bottom: 30px;
+  }
+
+  .footer-logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .footer-logo span {
+    font-size: 24px;
+    letter-spacing: 3px;
+  }
+
+  .footer-tagline {
+    margin-top: 12px;
+    font-size: 19px;
+  }
+
+  .footer-description {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .footer-links h3,
+  .footer-contact h3,
+  .footer-socials h3 {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-bottom: 13px;
+  }
+
+  .footer-links a,
+  .footer-contact p {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+
+  .footer-socials {
+    margin-top: 16px;
+  }
+
+  .social-links {
+    gap: 6px;
+  }
+
+  .social-links a {
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+
+  .social-links a span {
+    font-size: 9px;
+  }
+
+  .footer-bottom {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .footer-curve {
+    height: 45px;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 380px) {
+
+  .site-header {
+    padding: 9px 10px;
+  }
+
+  .site-nav a {
+    font-size: 6.5px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 }

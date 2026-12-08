@@ -823,3 +823,199 @@ background: linear-gradient(
     letter-spacing: 1.5px;
   }
 }
+
+
+/* =========================================
+   SHAIDS — MOBILE COMPACT LAYOUT
+   Desktop remains unchanged
+========================================= */
+
+@media (max-width: 650px) {
+
+  /* MAIN SECTION */
+  .achievements-section {
+    min-height: auto;
+    padding: 15px 0 30px;
+  }
+
+  .achievement-section,
+  .coverflow-section {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* CRT FRAME */
+  .crt-screen {
+    width: calc(100% - 20px);
+    min-height: auto;
+    margin: 8px auto;
+    padding: 22px 10px 25px;
+    border-radius: 20px;
+  }
+
+  /* SECTION HEADING */
+  .section-heading {
+    margin-bottom: 18px;
+    padding: 0 8px;
+  }
+
+  .section-eyebrow {
+    padding: 7px 13px;
+    margin-bottom: 12px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .section-title {
+    font-size: clamp(25px, 7vw, 34px);
+    letter-spacing: -0.7px;
+    line-height: 1.15;
+  }
+
+  .section-description {
+    max-width: 92%;
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  /* COVERFLOW STAGE */
+  .coverflow-stage {
+    height: 300px;
+    perspective: 850px;
+    overflow: visible;
+  }
+
+  /* ACHIEVEMENT CARDS */
+  .achievement-card {
+    width: 175px;
+    height: 238px;
+    border-radius: 9px;
+  }
+
+  .card-overlay {
+    padding: 12px;
+  }
+
+  .card-top {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .card-number {
+    font-size: 7px;
+    margin-bottom: 7px;
+    letter-spacing: 1px;
+  }
+
+  .card-content {
+    transform: translateY(7px);
+  }
+
+  .card-content h2 {
+    font-size: 15px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .card-description {
+    font-size: 9px;
+    line-height: 1.45;
+  }
+
+  .card-bottom {
+    margin-top: 11px;
+    padding-top: 8px;
+    font-size: 6.5px;
+    letter-spacing: 0.8px;
+  }
+
+  .category-label {
+    padding: 3px 6px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  /* NAVIGATION CONTROLS */
+  .coverflow-controls {
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .coverflow-controls button {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+
+  .coverflow-progress {
+    width: 115px;
+    gap: 8px;
+  }
+
+  /* INTERACTION HINT */
+  .interaction-hint {
+    margin-top: 12px;
+    padding: 0 8px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  /* MAGAZINE TAB */
+  .magazine-tab {
+    gap: 9px;
+    margin-top: 18px;
+    padding: 10px 15px;
+  }
+
+  .explore-label {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  .magazine-divider {
+    height: 15px;
+  }
+
+  .magazine-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .magazine-arrow {
+    font-size: 15px;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+
+  .coverflow-stage {
+    height: 270px;
+  }
+
+  .achievement-card {
+    width: 155px;
+    height: 215px;
+  }
+
+  .card-content h2 {
+    font-size: 13px;
+  }
+
+  .card-description {
+    font-size: 8px;
+  }
+
+  .section-title {
+    font-size: 25px;
+  }
+
+  .coverflow-controls {
+    gap: 12px;
+  }
+
+  .coverflow-progress {
+    width: 95px;
+  }
+}
