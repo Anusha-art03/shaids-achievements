@@ -669,3 +669,157 @@ background: linear-gradient(
   font-weight: 700;
   letter-spacing: 2px;
 }
+
+
+/* =========================================
+   SHAIDS — 75% REFERENCE SCALE AT 100% ZOOM
+   DESKTOP ONLY
+========================================= */
+
+@media (min-width: 901px) {
+
+  /* ACHIEVEMENT CARDS */
+  .achievement-card {
+    width: 210px;
+    height: 285px;
+    border-radius: 9px;
+  }
+
+  .card-overlay {
+    padding: 15px;
+  }
+
+  .card-top {
+    font-size: 7.5px;
+    letter-spacing: 1.5px;
+  }
+
+  .card-content {
+    transform: translateY(9px);
+  }
+
+  .card-number {
+    font-size: 7.5px;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+  }
+
+  .card-content h2 {
+    font-size: 17.25px;
+    margin-bottom: 7.5px;
+  }
+
+  .card-description {
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
+  .card-bottom {
+    margin-top: 15px;
+    padding-top: 9px;
+    font-size: 6.75px;
+    letter-spacing: 1.125px;
+  }
+
+  /* COVERFLOW STAGE */
+  .coverflow-stage {
+    height: 322.5px;
+    perspective: 900px;
+  }
+
+  /* CONTROLS */
+  .coverflow-controls {
+    gap: 26.25px;
+    margin-top: 18.75px;
+  }
+
+  .coverflow-controls button {
+    width: 33px;
+    height: 33px;
+    font-size: 16.5px;
+  }
+
+  .coverflow-progress {
+    width: 135px;
+    gap: 9px;
+  }
+
+  /* INTERACTION HINT */
+  .interaction-hint {
+    margin-top: 13.5px;
+    font-size: 6.75px;
+    letter-spacing: 1.5px;
+  }
+
+  /* SECTION HEADING */
+  .section-heading {
+    margin-bottom: 26.25px;
+  }
+
+  .section-eyebrow {
+    padding: 9px 21px;
+    margin-bottom: 13.5px;
+    font-size: 11.25px;
+    letter-spacing: 3.75px;
+    border-radius: 6px;
+  }
+
+  .section-title {
+    font-size: clamp(27px, 3.75vw, 48px);
+    letter-spacing: -1.125px;
+  }
+
+  .section-description {
+    max-width: 585px;
+    margin-top: 16.5px;
+    font-size: 13.5px;
+    line-height: 1.8;
+    letter-spacing: 0.3px;
+  }
+
+  /* MAGAZINE BUTTON */
+  .magazine-tab {
+    gap: 12px;
+    margin-top: 22.5px;
+    padding: 11.25px 22.5px;
+    border-radius: 7.5px;
+  }
+
+  .explore-label {
+    font-size: 8.25px;
+    letter-spacing: 2.25px;
+  }
+
+  .magazine-divider {
+    height: 15px;
+  }
+
+  .magazine-label {
+    font-size: 10.5px;
+    letter-spacing: 3px;
+  }
+
+  .magazine-arrow {
+    font-size: 14.25px;
+  }
+
+  /* CRT FRAME */
+  .crt-screen {
+    min-height: 570px;
+    margin: 9px auto;
+    padding: 18.75px 26.25px 15px;
+    border-radius: 26.25px;
+  }
+
+  .crt-screen::after {
+    inset: 5.25px;
+    border-radius: 21.75px;
+  }
+
+  /* CATEGORY LABEL */
+  .category-label {
+    padding: 3.75px 7.5px;
+    font-size: 7.5px;
+    letter-spacing: 1.5px;
+  }
+}
